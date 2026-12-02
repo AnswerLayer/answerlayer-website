@@ -32,6 +32,9 @@ Each API key has a set of scopes that control what it can do. Requests to scoped
 | `inquiry:read` | List inquiry sessions and turns |
 | `inquiry_policy:read` | List, inspect, and resolve [response policies](/docs/response-policies) |
 | `inquiry_policy:write` | Preview, create, revise, activate, archive, and assign response policies |
+| `api_pipeline:read` | List and inspect [API pipelines](/docs/api-pipelines), revisions, runs, and schedules |
+| `api_pipeline:write` | Create and update pipeline definitions and immutable revisions |
+| `api_pipeline:execute` | Start, retry, cancel, and schedule pipeline runs |
 | `semantic:read` | List and view semantic layer components |
 | `semantic:write` | Create, update, and delete semantic layer components |
 | `semantic:generate` | Trigger AI generation of semantic layer components |
@@ -43,6 +46,7 @@ Use `resource:*` to grant all actions for a resource:
 
 - `inquiry:*` grants `inquiry:read` and `inquiry:execute`
 - `inquiry_policy:*` grants `inquiry_policy:read` and `inquiry_policy:write`
+- `api_pipeline:*` grants `api_pipeline:read`, `api_pipeline:write`, and `api_pipeline:execute`
 - `semantic:*` grants `semantic:read`, `semantic:write`, and `semantic:generate`
 
 ## Connection scoping

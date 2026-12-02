@@ -323,6 +323,20 @@ answerlayer inquiry ask --session <session-id> --json \
 
 Natural-language inquiry is model-backed and requires the selected deployment's provider configuration.
 
+### Refresh data with API Pipelines
+
+Start the promoted revision of a customer-owned API pipeline:
+
+```bash
+answerlayer pipelines list --json
+answerlayer pipelines runs start <pipeline-id> \
+  --idempotency-key <source-event-id> \
+  --wait \
+  --json
+```
+
+Use repeated `--dataset <name>` options for a targeted refresh. See [API Pipelines](/docs/api-pipelines) for direct REST triggering, retry and cancellation behavior, schedules, and metadata readiness.
+
 ### Configure response policies
 
 Response policies version answer formatting, numeric precision, evidence, and uncertainty behavior. Preview before saving, then activate the draft revision explicitly:
@@ -423,6 +437,10 @@ health
 openapi --output openapi.json
 
 api-keys list|create|revoke
+pipelines list|create|get|update|enable|disable|archive
+pipelines revisions list|get|push|validate|connection-test|probe|promote|diff|rollback <pipeline-id> [revision-id]
+pipelines runs list|start|get|retry|cancel <pipeline-id> [run-id]
+pipelines schedule get|set|update|pause|resume|delete <pipeline-id>
 connections supported|list|get|create|update|delete|schema|test
 metadata structure|tables|columns|pii-summary|pii-settings|detect-pii
 query run|validate|export <connection-id> --sql <sql>
@@ -482,6 +500,9 @@ answerlayer branding update --data-file ./branding.json
 | Scope | Use |
 |---|---|
 | `api_key:manage` | Manage API keys |
+| `api_pipeline:read` | List pipelines and inspect revisions, runs, provenance, and schedules |
+| `api_pipeline:write` | Create and update pipeline definitions and immutable revisions |
+| `api_pipeline:execute` | Start, retry, cancel, and schedule pipeline runs |
 | `connection:read` | List and inspect connections |
 | `query:execute` | Execute raw SQL |
 | `saved_query:read`, `saved_query:execute`, `saved_query:write` | Saved-query workflows |
